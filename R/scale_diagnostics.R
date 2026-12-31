@@ -163,7 +163,7 @@ print.prism_scale_diagnostics <- function(x, ...) {
 #' @keywords internal
 .diag_robust_sd <- function(v, threshold) {
   sd_classical <- stats::sd(v)
-  mad_robust <- 1.4826 * stats::mad(v)
+  mad_robust <- stats::mad(v)  # mad() already includes the 1.4826 factor
   ratio <- if (mad_robust > 0) sd_classical / mad_robust else NA_real_
   flag <- is.finite(ratio) && ratio > threshold
   detail <- sprintf("sd = %.4g, 1.4826*mad = %.4g, ratio = %.3f (threshold %.2f) -- %s.",
